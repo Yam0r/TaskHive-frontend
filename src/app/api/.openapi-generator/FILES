@@ -28,6 +28,7 @@ model/pageCommentDto.ts
 model/pageableObject.ts
 model/projectDto.ts
 model/sortObject.ts
+model/taskActivityDto.ts
 model/taskDto.ts
 model/taskStatisticsDto.ts
 model/updateLabelRequestDto.ts

@@ -1,14 +1,35 @@
 <div class="chart-header">
   <div class="title-group">
-    <h3 class="chart-title">{{ 'activity.title' | transloco }}</h3>
-    <span class="chart-subtitle">{{ 'activity.subtitle' | transloco }}</span>
+    <h3 class="chart-title">{{ (view() === 'activity' ? 'activity.title' : 'weekAhead.title') | transloco }}</h3>
+    <span class="chart-subtitle">{{ (view() === 'activity' ? 'activity.subtitle' : 'weekAhead.subtitle') | transloco }}</span>
+  </div>
+
+  <div class="view-switch" role="tablist">
+    <button
+      type="button"
+      role="tab"
+      [class.active]="view() === 'activity'"
+      [attr.aria-selected]="view() === 'activity'"
+      (click)="view.set('activity')"
+    >
+      {{ 'activity.tab' | transloco }}
+    </button>
+    <button
+      type="button"
+      role="tab"
+      [class.active]="view() === 'weekAhead'"
+      [attr.aria-selected]="view() === 'weekAhead'"
+      (click)="view.set('weekAhead')"
+    >
+      {{ 'weekAhead.tab' | transloco }}
+    </button>
   </div>
 </div>
 
+@if (view() === 'activity' && activityError()) {
+  <p class="chart-error" role="alert">{{ 'common.loadError' | transloco }}</p>
+}
+
 <div class="chart-container">
-  <canvas baseChart
-    [data]="chart().data"
-    [options]="chart().options"
-    [type]="'bar'">
-  </canvas>
+  <canvas baseChart [data]="chart().data" [options]="chart().options" [type]="'bar'"></canvas>
 </div>

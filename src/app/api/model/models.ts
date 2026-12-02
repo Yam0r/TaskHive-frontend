@@ -10,6 +10,7 @@ export * from './pageCommentDto';
 export * from './pageableObject';
 export * from './projectDto';
 export * from './sortObject';
+export * from './taskActivityDto';
 export * from './taskDto';
 export * from './taskStatisticsDto';
 export * from './updateLabelRequestDto';
