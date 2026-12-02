@@ -43,9 +43,17 @@
     "totalTasks": "Total tasks"
   },
   "activity": {
+    "title": "Weekly activity",
+    "subtitle": "Tasks created and completed in the last 7 days",
+    "created": "Created",
+    "completed": "Completed",
+    "tab": "Activity"
+  },
+  "weekAhead": {
     "title": "Week ahead",
     "subtitle": "Tasks due in the next 7 days, by status",
-    "overdue": "Overdue"
+    "overdue": "Overdue",
+    "tab": "Week ahead"
   },
   "statusChart": {
     "title": "Statuses",
