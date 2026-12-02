@@ -31,7 +31,6 @@
               }
             ],
             "styles": [
-              "src/app/pages/calendar/calendar.scss",
               "@fullcalendar/angular/skeleton.css",
               "@fullcalendar/angular/themes/monarch/theme.css",
               "@fullcalendar/angular/themes/monarch/palettes/purple.css",
