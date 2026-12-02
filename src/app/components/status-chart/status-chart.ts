@@ -67,7 +67,7 @@ export class StatusChartComponent implements OnChanges {
             this.stats.inProgressTasks || 0,
             this.stats.notStartedTasks || 0
           ],
-          backgroundColor: [css('--color-success'), css('--color-info'), css('--color-accent')],
+          backgroundColor: [css('--color-status-done'), css('--color-status-progress'), css('--color-status-todo')],
           borderWidth: 0,
           hoverOffset: 4
         }

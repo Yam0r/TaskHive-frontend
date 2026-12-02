@@ -17,9 +17,9 @@ type BarChart = {
 };
 
 const STATUS_TOKENS = {
-  NOT_STARTED: '--color-accent',
-  IN_PROGRESS: '--color-info',
-  COMPLETED: '--color-success',
+  NOT_STARTED: '--color-status-todo',
+  IN_PROGRESS: '--color-status-progress',
+  COMPLETED: '--color-status-done',
 } as const;
 
 const DAYS = 7;
@@ -86,7 +86,7 @@ export class ActivityChartComponent {
           {
             label: t('activity.created'),
             data: days.map((d) => d.created ?? 0),
-            backgroundColor: css('--color-accent'),
+            backgroundColor: css('--color-status-todo'),
             borderRadius: 4,
             barPercentage: 0.6,
             categoryPercentage: 0.7,
@@ -95,7 +95,7 @@ export class ActivityChartComponent {
           {
             label: t('activity.completed'),
             data: days.map((d) => d.completed ?? 0),
-            backgroundColor: css('--color-success'),
+            backgroundColor: css('--color-status-done'),
             borderRadius: 4,
             barPercentage: 0.6,
             categoryPercentage: 0.7,
