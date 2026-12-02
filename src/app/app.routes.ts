@@ -1,20 +1,36 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './pages/login/login';
-import { DashboardComponent } from './pages/dashboard/dashboard';
-import { TasksComponent } from './pages/tasks/tasks';
-import { CalendarComponent } from './pages/calendar/calendar';
-import { SettingsComponent } from './pages/settings/settings';
+
 import { authGuard, guestGuard } from './core/guards/auth-guard';
 
+// Pages are lazy-loaded: each one (and heavy libraries like FullCalendar and
+// Chart.js) is downloaded only when the user opens it, so the first load stays small.
 export const routes: Routes = [
-    {path:'login', component: LoginComponent, canActivate: [guestGuard]},
-    {path:'dashboard', component: DashboardComponent, canActivate: [authGuard]},
-    { path: 'tasks', component: TasksComponent, canActivate: [authGuard] },
-    { path: 'calendar', component: CalendarComponent, canActivate: [authGuard] },
-    { path: 'settings', component: SettingsComponent, canActivate: [authGuard]},
+  {
+    path: 'login',
+    loadComponent: () => import('./pages/login/login').then((m) => m.LoginComponent),
+    canActivate: [guestGuard],
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.DashboardComponent),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'tasks',
+    loadComponent: () => import('./pages/tasks/tasks').then((m) => m.TasksComponent),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'calendar',
+    loadComponent: () => import('./pages/calendar/calendar').then((m) => m.CalendarComponent),
+    canActivate: [authGuard],
+  },
+  {
+    path: 'settings',
+    loadComponent: () => import('./pages/settings/settings').then((m) => m.SettingsComponent),
+    canActivate: [authGuard],
+  },
 
-    {path:'', redirectTo: 'dashboard', pathMatch:'full'},
-    {path:'**', redirectTo: 'dashboard'},
-
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: '**', redirectTo: 'dashboard' },
 ];
-    
