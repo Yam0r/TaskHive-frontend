@@ -1,59 +1,61 @@
-# TaskHive
+# TaskHive — frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.2.
+Angular client for [TaskHive](https://github.com/Yam0r/TaskHive), a task manager with projects,
+deadlines and a calendar. The backend is a Spring Boot REST API; this app talks to it through a
+client generated from its OpenAPI spec.
 
-## Development server
+**Live demo:** [YOUR DEMO URL]
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Sign up and sign in with JWT; the token's expiry is checked on the client, and any `401`
+  from the API logs the user out.
+- Dashboard: task counts, a 7-day created / completed chart, deadlines for the week ahead,
+  progress per project.
+- My tasks: filter by status, change status in one click, create and edit tasks.
+- Calendar: tasks shown on their due date; click a day to add a task, drag a task to move
+  its deadline.
+- Light and dark theme, English / Русский / Čeština, both remembered per device.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech stack
 
-## Code scaffolding
+| Area | Choice |
+| --- | --- |
+| Framework | Angular 22 (standalone components, signals, zoneless) |
+| API client | Generated with OpenAPI Generator (`typescript-angular`) |
+| i18n | Transloco, translations in `public/i18n/*.json` |
+| Charts / calendar | Chart.js via ng2-charts, FullCalendar 7 |
+| Tests | Vitest |
+| CI | GitHub Actions: tests and production build on every push and PR |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Running locally
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Requires Node 22+ and the [backend](https://github.com/Yam0r/TaskHive) running on
+`http://localhost:8080`.
 
 ```bash
-ng test
+npm ci
+npm start          # http://localhost:4200
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+## Useful commands
 
 ```bash
-ng e2e
+npm test                      # unit tests (Vitest)
+npx ng build                  # production build into dist/
+npm run generate:api          # regenerate src/app/api from the running backend's OpenAPI spec
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+`src/app/api` is generated code: change the backend, then regenerate, instead of editing it.
 
-## Additional Resources
+## Project structure
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+src/app/
+  api/          generated API client (do not edit)
+  core/         auth (token, guards, interceptor), i18n, theme, task store
+  components/   reusable UI: sidebar, charts, task dialog, lists
+  pages/        routed, lazy-loaded pages: dashboard, tasks, calendar, settings, login
+src/environments/  API URL per build (development / production)
+public/i18n/       translations
+```
