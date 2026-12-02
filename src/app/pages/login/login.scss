@@ -3,20 +3,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--gradient-login);
-  font-family: 'Roboto', sans-serif;
+  background: var(--color-bg);
 }
 
 .main-login-card {
-  background: var(--color-glass); 
-  backdrop-filter: blur(12px); 
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border-strong); 
-  border-radius: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   max-width: 400px;
   width: 100%;
   padding: 50px 40px;
-  box-shadow: var(--shadow-elevated); 
 }
 
 
@@ -33,23 +29,17 @@
   flex: 1;
   padding: 12px 24px;
   border: none;
-  border-radius: 8px;
-  background: linear-gradient(90deg, var(--color-accent-2) 0%, var(--color-accent) 100%);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
   color: var(--color-on-accent);
-  font-size: 16px;
+  font: inherit;
+  font-size: 15px;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(142, 84, 233, 0.3);
-  transition: all 0.3s ease;
+  transition: background-color 0.15s ease;
 
   &:hover {
-    transform: translateY(-2px); 
-    box-shadow: 0 6px 20px rgba(142, 84, 233, 0.5); 
-    }
-  
-  
-  &:active {
-    transform: translateY(1px);
+    background: var(--color-accent-hover);
   }
 }
 

@@ -24,9 +24,9 @@ const CALENDAR_LOCALES: Record<Language, string | typeof ruLocale> = {
 
 /** Task colour = status, red = overdue (CSS tokens, re-read on theme change). */
 const STATUS_TOKENS = {
-  NOT_STARTED: '--color-accent',
-  IN_PROGRESS: '--color-info',
-  COMPLETED: '--color-success',
+  NOT_STARTED: '--color-status-todo',
+  IN_PROGRESS: '--color-status-progress',
+  COMPLETED: '--color-status-done',
 } as const;
 
 @Component({

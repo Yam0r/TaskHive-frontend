@@ -98,15 +98,16 @@
 }
 
 .preview-dark {
-  background: #1a222c;
+  background: #121315;
+  border: 1px solid #2b2c30;
 
   .preview-sidebar,
   .preview-card {
-    background: #212936;
+    background: #1a1b1e;
   }
 
-  .preview-card:first-child {
-    border-left: 3px solid #8e54e9;
+  .preview-card:first-child::before {
+    background: #f2711c;
   }
 }
 
@@ -117,10 +118,6 @@
   .preview-sidebar,
   .preview-card {
     background: #ffffff;
-  }
-
-  .preview-card:first-child {
-    border-left: 3px solid #7c3aed;
   }
 }
 
