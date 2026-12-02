@@ -1,5 +1,6 @@
 import { Component, computed, inject, OnInit } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 import { HeaderComponent } from '../../components/header/header';
 import { StatCardComponent } from '../../components/stat-card/stat-card';
@@ -21,6 +22,8 @@ import { TaskStore } from '../../core/tasks/task-store.service';
     DeadlineListComponent,
     ProjectListComponent,
   ],
+  // Chart.js is registered here, not app-wide, so it lands in the dashboard's lazy chunk
+  providers: [provideCharts(withDefaultRegisterables())],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })

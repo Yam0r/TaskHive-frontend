@@ -15,14 +15,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const tokenService = inject(TokenService);
   const router = inject(Router);
   const token = tokenService.get();
+  // Login and registration are public: a stale token must not be sent there
+  const isAuthEndpoint = req.url.startsWith(`${environment.apiUrl}/auth/`);
 
-  const authReq = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
+  const authReq =
+    token && !isAuthEndpoint ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;
 
   return next(authReq).pipe(
     catchError((error: HttpErrorResponse) => {
       // 401 on a protected endpoint = token expired or invalid -> log out.
       // 401 from /auth/login is just wrong credentials, the login form handles it.
-      const isAuthEndpoint = req.url.startsWith(`${environment.apiUrl}/auth/`);
       if (error.status === 401 && token && !isAuthEndpoint) {
         tokenService.clear();
         router.navigate(['/login']);

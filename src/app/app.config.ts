@@ -11,7 +11,6 @@ import localeRu from '@angular/common/locales/ru';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
-import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 import { routes } from './app.routes';
 import { BASE_PATH } from './api';
@@ -31,7 +30,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(routes),
     { provide: BASE_PATH, useValue: environment.apiUrl },
-    provideCharts(withDefaultRegisterables()),
     provideTransloco({
       config: {
         availableLangs: ['en', 'ru', 'cs'],
