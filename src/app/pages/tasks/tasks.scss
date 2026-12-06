@@ -211,9 +211,29 @@
     }
   }
 
-  .task-project {
+  .task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  .task-project,
+  .task-label {
     font-size: 12px;
     color: var(--color-text-muted);
+  }
+
+  .task-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
   }
 
   .task-actions {

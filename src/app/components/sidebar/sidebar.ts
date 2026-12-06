@@ -18,6 +18,7 @@ export class SidebarComponent implements OnInit {
   private readonly store = inject(TaskStore);
 
   readonly user = this.store.me;
+  readonly isAdmin = this.store.isAdmin;
 
   /** Tasks that are not done yet, shown next to "My tasks". */
   readonly openTasks = computed(() => {

@@ -57,6 +57,10 @@ export class TasksComponent implements OnInit {
     return this.store.projectName(task.projectId);
   }
 
+  labelsOf(task: TaskDto) {
+    return this.store.labelsOf(task);
+  }
+
   isOverdue(task: TaskDto): boolean {
     return isOverdue(task);
   }

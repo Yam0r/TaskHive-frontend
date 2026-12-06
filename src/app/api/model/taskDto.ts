@@ -13,6 +13,7 @@ export interface TaskDto {
     id?: number;
     assigneeId?: number;
     projectId?: number;
+    labelIds?: Set<number>;
     name: string;
     description?: string;
     dueDate?: string;

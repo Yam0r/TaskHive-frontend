@@ -17,7 +17,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 
 import { TaskDto } from '../../api/model/taskDto';
 import { LanguageService } from '../../core/i18n/language.service';
-import { TASK_STATUSES, TaskStatus, TaskStore, todayIso } from '../../core/tasks/task-store.service';
+import { labelIdsOf, TASK_STATUSES, TaskStatus, TaskStore, todayIso } from '../../core/tasks/task-store.service';
 
 /** Value of the project <select> that switches to "create a new project". */
 const NEW_PROJECT = -1;
@@ -46,6 +46,8 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
   private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
 
   readonly projects = this.store.projects;
+  readonly labels = this.store.labels;
+  readonly selectedLabelIds = signal<number[]>([]);
   readonly statuses = TASK_STATUSES;
   readonly NEW_PROJECT = NEW_PROJECT;
   readonly saving = signal(false);
@@ -79,6 +81,7 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
         status: task.status ?? 'NOT_STARTED',
         description: task.description ?? '',
       });
+      this.selectedLabelIds.set(labelIdsOf(task));
       // The backend can't move a task to another project (no projectId in UpdateTaskRequestDto)
       this.form.controls.projectId.disable();
     } else {
@@ -92,6 +95,15 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.nameInput()?.nativeElement.focus();
+  }
+
+  isLabelSelected(id: number | undefined): boolean {
+    return id !== undefined && this.selectedLabelIds().includes(id);
+  }
+
+  toggleLabel(id: number | undefined): void {
+    if (id === undefined) return;
+    this.selectedLabelIds.update((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
   }
 
   @HostListener('document:keydown.escape')
@@ -124,11 +136,12 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
       const task = this.task();
       if (task?.id !== undefined) {
         await this.store.updateTask(task.id, fields);
+        await this.store.setTaskLabels(task.id, this.selectedLabelIds());
       } else {
         const projectId = this.creatingProject
           ? (await this.store.createProject(value.newProjectName.trim())).id!
           : value.projectId;
-        await this.store.createTask({ ...fields, projectId });
+        await this.store.createTask({ ...fields, projectId, labelIds: this.selectedLabelIds() });
       }
       this.closed.emit();
     } catch (error) {

@@ -33,6 +33,13 @@
       <span>{{ 'nav.calendar' | transloco }}</span>
     </a>
 
+    @if (isAdmin()) {
+      <a routerLink="/labels" class="nav-item" routerLinkActive="active">
+        <mat-icon>label</mat-icon>
+        <span>{{ 'nav.labels' | transloco }}</span>
+      </a>
+    }
+
     <a routerLink="/settings" class="nav-item" routerLinkActive="active">
       <mat-icon>settings</mat-icon>
       <span>{{ 'nav.settings' | transloco }}</span>

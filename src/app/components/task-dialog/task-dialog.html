@@ -68,6 +68,25 @@
       </label>
     </div>
 
+    @if (labels().length) {
+      <fieldset class="field label-picker">
+        <legend>{{ 'taskDialog.labels' | transloco }}</legend>
+        <div class="label-options">
+          @for (label of labels(); track label.id) {
+            <button
+              type="button"
+              class="label-option"
+              [class.selected]="isLabelSelected(label.id)"
+              [attr.aria-pressed]="isLabelSelected(label.id)"
+              (click)="toggleLabel(label.id)"
+            >
+              <span class="dot" [style.background]="label.color"></span>{{ label.name }}
+            </button>
+          }
+        </div>
+      </fieldset>
+    }
+
     <label class="field">
       <span>{{ 'taskDialog.description' | transloco }}</span>
       <textarea formControlName="description" rows="3" maxlength="1000" [placeholder]="'calendar.addDescription' | transloco"></textarea>

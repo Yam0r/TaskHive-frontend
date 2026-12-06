@@ -4,7 +4,8 @@
     "tasks": "My tasks",
     "calendar": "Calendar",
     "settings": "Settings",
-    "logout": "Log out"
+    "logout": "Log out",
+    "labels": "Labels"
   },
   "status": {
     "NOT_STARTED": "To do",
@@ -112,12 +113,23 @@
     "dueDate": "Due date",
     "status": "Status",
     "description": "Description",
-    "confirmDelete": "Click again to delete"
+    "confirmDelete": "Click again to delete",
+    "labels": "Labels"
   },
   "projects": {
     "title": "My projects",
     "addTask": "Add task",
     "progress": "{{done}} of {{total}} tasks done",
     "empty": "No projects yet. Create one together with your first task in the calendar."
+  },
+  "labels": {
+    "title": "Labels",
+    "hint": "Labels are shared by everyone. Only admins can create, rename or delete them.",
+    "name": "Name",
+    "namePlaceholder": "e.g. Bug",
+    "color": "Colour",
+    "add": "Add label",
+    "edit": "Edit",
+    "empty": "No labels yet."
   }
 }

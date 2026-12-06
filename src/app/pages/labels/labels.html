@@ -1,0 +1,74 @@
+<main class="main-content">
+  <app-header [title]="'labels.title' | transloco"></app-header>
+
+  <div class="dashboard-area labels-page">
+    <p class="hint">{{ 'labels.hint' | transloco }}</p>
+
+    <form class="create-row" (ngSubmit)="create()">
+      <label class="field">
+        <span>{{ 'labels.name' | transloco }}</span>
+        <input name="newName" [(ngModel)]="newName" maxlength="50" required [placeholder]="'labels.namePlaceholder' | transloco" />
+      </label>
+      <div class="swatches" role="radiogroup" [attr.aria-label]="'labels.color' | transloco">
+        @for (color of colors; track color) {
+          <button
+            type="button"
+            class="swatch"
+            role="radio"
+            [style.background]="color"
+            [class.selected]="newColor() === color"
+            [attr.aria-checked]="newColor() === color"
+            [attr.aria-label]="color"
+            (click)="newColor.set(color)"
+          ></button>
+        }
+      </div>
+      <button type="submit" class="btn-primary" [disabled]="busy() || !newName.trim()">{{ 'labels.add' | transloco }}</button>
+    </form>
+
+    @for (message of errors(); track message) {
+      <p class="form-error" role="alert">{{ message }}</p>
+    }
+
+    <ul class="label-list">
+      @for (label of labels(); track label.id) {
+        <li class="label-row">
+          @if (editingId() === label.id) {
+            <input class="edit-input" [(ngModel)]="editName" maxlength="50" [attr.aria-label]="'labels.name' | transloco" />
+            <div class="swatches" role="radiogroup" [attr.aria-label]="'labels.color' | transloco">
+              @for (color of colors; track color) {
+                <button
+                  type="button"
+                  class="swatch"
+                  role="radio"
+                  [style.background]="color"
+                  [class.selected]="editColor() === color"
+                  [attr.aria-checked]="editColor() === color"
+                  [attr.aria-label]="color"
+                  (click)="editColor.set(color)"
+                ></button>
+              }
+            </div>
+            <div class="row-actions">
+              <button type="button" class="btn-secondary" (click)="cancelEdit()">{{ 'auth.cancel' | transloco }}</button>
+              <button type="button" class="btn-primary" [disabled]="busy() || !editName.trim()" (click)="saveEdit(label.id!)">
+                {{ 'calendar.save' | transloco }}
+              </button>
+            </div>
+          } @else {
+            <span class="dot" [style.background]="label.color"></span>
+            <span class="label-name">{{ label.name }}</span>
+            <div class="row-actions">
+              <button type="button" class="btn-text" (click)="startEdit(label)">{{ 'labels.edit' | transloco }}</button>
+              <button type="button" class="btn-text danger" [disabled]="busy()" (click)="remove(label.id!)">
+                {{ (confirmDeleteId() === label.id ? 'taskDialog.confirmDelete' : 'calendar.delete') | transloco }}
+              </button>
+            </div>
+          }
+        </li>
+      } @empty {
+        <li class="empty">{{ 'labels.empty' | transloco }}</li>
+      }
+    </ul>
+  </div>
+</main>
