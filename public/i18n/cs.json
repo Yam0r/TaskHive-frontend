@@ -4,7 +4,8 @@
     "tasks": "Moje úkoly",
     "calendar": "Kalendář",
     "settings": "Nastavení",
-    "logout": "Odhlásit se"
+    "logout": "Odhlásit se",
+    "labels": "Štítky"
   },
   "status": {
     "NOT_STARTED": "K řešení",
@@ -112,12 +113,23 @@
     "dueDate": "Termín",
     "status": "Stav",
     "description": "Popis",
-    "confirmDelete": "Klikněte znovu pro smazání"
+    "confirmDelete": "Klikněte znovu pro smazání",
+    "labels": "Štítky"
   },
   "projects": {
     "title": "Moje projekty",
     "addTask": "Přidat úkol",
     "progress": "Hotovo {{done}} z {{total}}",
     "empty": "Zatím žádné projekty. Vytvořte projekt spolu s prvním úkolem v kalendáři."
+  },
+  "labels": {
+    "title": "Štítky",
+    "hint": "Štítky sdílejí všichni uživatelé. Vytvářet, přejmenovávat a mazat je mohou jen administrátoři.",
+    "name": "Název",
+    "namePlaceholder": "např. Chyba",
+    "color": "Barva",
+    "add": "Přidat štítek",
+    "edit": "Upravit",
+    "empty": "Zatím žádné štítky."
   }
 }

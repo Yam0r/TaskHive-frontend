@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard, guestGuard } from './core/guards/auth-guard';
+import { adminGuard, authGuard, guestGuard } from './core/guards/auth-guard';
 
 // Pages are lazy-loaded: each one (and heavy libraries like FullCalendar and
 // Chart.js) is downloaded only when the user opens it, so the first load stays small.
@@ -29,6 +29,11 @@ export const routes: Routes = [
     path: 'settings',
     loadComponent: () => import('./pages/settings/settings').then((m) => m.SettingsComponent),
     canActivate: [authGuard],
+  },
+  {
+    path: 'labels',
+    loadComponent: () => import('./pages/labels/labels').then((m) => m.LabelsComponent),
+    canActivate: [authGuard, adminGuard],
   },
 
   { path: '', redirectTo: 'dashboard', pathMatch: 'full' },

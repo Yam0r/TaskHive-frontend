@@ -14,5 +14,6 @@ export interface UserResponseDto {
     email?: string;
     firstName?: string;
     lastName?: string;
+    roles?: Set<string>;
 }
 
