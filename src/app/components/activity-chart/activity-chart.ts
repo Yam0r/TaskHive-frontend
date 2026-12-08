@@ -9,6 +9,7 @@ import { TaskDto } from '../../api/model/taskDto';
 import { LanguageService } from '../../core/i18n/language.service';
 import { isOverdue, TASK_STATUSES, TaskStore, todayIso } from '../../core/tasks/task-store.service';
 import { ThemeService } from '../../core/theme/theme.service';
+import { EmptyStateComponent } from '../empty-state/empty-state';
 
 type View = 'activity' | 'weekAhead';
 type BarChart = {
@@ -31,7 +32,7 @@ const DAYS = 7;
  */
 @Component({
   selector: 'app-activity-chart',
-  imports: [BaseChartDirective, TranslocoPipe],
+  imports: [BaseChartDirective, TranslocoPipe, EmptyStateComponent],
   templateUrl: './activity-chart.html',
   styleUrl: './activity-chart.scss',
 })
@@ -42,7 +43,8 @@ export class ActivityChartComponent {
   private readonly tasksApi = inject(TasksService);
 
   readonly view = signal<View>('activity');
-  private readonly activity = signal<TaskActivityDto[]>([]);
+  /** null until the first response, so "no activity" isn't shown while it's still loading. */
+  private readonly activity = signal<TaskActivityDto[] | null>(null);
   readonly activityError = signal(false);
 
   /**
@@ -53,8 +55,18 @@ export class ActivityChartComponent {
     this.themeService.theme(); // canvas can't read CSS variables: re-read colours on theme change
     this.languageService.language();
     return this.view() === 'activity'
-      ? this.buildActivity(this.activity())
+      ? this.buildActivity(this.activity() ?? [])
       : this.buildWeekAhead(this.store.tasks());
+  });
+
+  /** Every bar is zero: show a short note instead of an empty grid. */
+  readonly isEmpty = computed(() => {
+    if (this.view() === 'activity' && this.activity() === null) {
+      return false;
+    }
+    return this.chart().data.datasets.every((dataset) =>
+      (dataset.data as number[]).every((value) => !value),
+    );
   });
 
   constructor() {

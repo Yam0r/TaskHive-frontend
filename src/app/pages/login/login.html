@@ -2,6 +2,11 @@
   <div class="main-login-card">
 
     @if (currentView === 'menu') {
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TH</div>
+        <h1 class="brand-name">TaskHive</h1>
+        <p class="brand-tagline">{{ 'auth.tagline' | transloco }}</p>
+      </div>
       <div class="auth-button-space">
         <button class="auth-buttons" type="button" (click)="showLogin()">{{ 'auth.login' | transloco }}</button>
         <button class="auth-buttons" type="button" (click)="showRegistration()">{{ 'auth.register' | transloco }}</button>

@@ -5,12 +5,14 @@ import { TaskStatisticsDto } from '../../api/model/taskStatisticsDto';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ThemeService } from '../../core/theme/theme.service';
 import { LanguageService } from '../../core/i18n/language.service';
+import { EmptyStateComponent } from '../empty-state/empty-state';
 
 @Component({
   selector: 'app-status-chart',
   imports: [
     BaseChartDirective,
     TranslocoPipe,
+    EmptyStateComponent,
   ],
   standalone: true,
   templateUrl: './status-chart.html',
@@ -26,6 +28,9 @@ export class StatusChartComponent implements OnChanges {
     inProgressTasks: 0,
     completedTasks: 0
   };
+
+  /** Set by the parent once tasks are loaded and there are none: a 0% ring says nothing. */
+  @Input() empty = false;
 
   public doughnutChartData: ChartConfiguration<'doughnut'>['data'] = { labels: [], datasets: [] };
   public doughnutChartOptions: ChartConfiguration<'doughnut'>['options'] = {};

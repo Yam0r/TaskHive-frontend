@@ -3,37 +3,44 @@
   <span class="chart-subtitle">{{ 'statusChart.subtitle' | transloco }}</span>
 </div>
 
-<div class="chart-content">
-  <div class="canvas-wrapper">
-    <canvas baseChart
-      [data]="doughnutChartData"
-      [options]="doughnutChartOptions"
-      [type]="'doughnut'">
-    </canvas>
-    
-    <div class="center-text">
-      <span class="percent">{{ completionPercentage || 0}}%</span>
-      <span class="label">{{ 'statusChart.done' | transloco }}</span>
-    </div>
-  </div>
+@if (empty) {
+  <app-empty-state
+    [title]="'statusChart.empty' | transloco"
+    [hint]="'statusChart.emptyHint' | transloco"
+  ></app-empty-state>
+} @else {
+  <div class="chart-content">
+    <div class="canvas-wrapper">
+      <canvas baseChart
+        [data]="doughnutChartData"
+        [options]="doughnutChartOptions"
+        [type]="'doughnut'">
+      </canvas>
 
-  <div class="custom-legend">
-    <div class="legend-item">
-      <div class="dot success"></div>
-      <span class="name">{{ 'status.COMPLETED' | transloco }}</span>
-      <span class="count">{{ stats.completedTasks }}</span>
+      <div class="center-text">
+        <span class="percent">{{ completionPercentage || 0}}%</span>
+        <span class="label">{{ 'statusChart.done' | transloco }}</span>
+      </div>
     </div>
-    
-    <div class="legend-item">
-      <div class="dot info"></div>
-      <span class="name">{{ 'status.IN_PROGRESS' | transloco }}</span>
-      <span class="count">{{ stats.inProgressTasks }}</span>
-    </div>
-    
-    <div class="legend-item">
-      <div class="dot primary"></div>
-      <span class="name">{{ 'status.NOT_STARTED' | transloco }}</span>
-      <span class="count">{{ stats.notStartedTasks }}</span>
+
+    <div class="custom-legend">
+      <div class="legend-item">
+        <div class="dot success"></div>
+        <span class="name">{{ 'status.COMPLETED' | transloco }}</span>
+        <span class="count">{{ stats.completedTasks }}</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="dot info"></div>
+        <span class="name">{{ 'status.IN_PROGRESS' | transloco }}</span>
+        <span class="count">{{ stats.inProgressTasks }}</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="dot primary"></div>
+        <span class="name">{{ 'status.NOT_STARTED' | transloco }}</span>
+        <span class="count">{{ stats.notStartedTasks }}</span>
+      </div>
     </div>
   </div>
-</div>
+}

@@ -4,40 +4,36 @@
   <button type="button" class="btn-primary action-btn" (click)="openCreate()">{{ 'tasks.newTask' | transloco }}</button>
 
   <div class="tasks-page">
-    <div class="stats-grid">
-      <app-stat-card [title]="'tasks.total' | transloco" [count]="stats().total" iconName="adjust" colorType="primary"></app-stat-card>
-      <app-stat-card [title]="'status.NOT_STARTED' | transloco" [count]="stats().notStarted" iconName="radio_button_unchecked" colorType="warning"></app-stat-card>
-      <app-stat-card [title]="'status.IN_PROGRESS' | transloco" [count]="stats().inProgress" iconName="tonality" colorType="info"></app-stat-card>
-      <app-stat-card [title]="'status.COMPLETED' | transloco" [count]="stats().completed" iconName="check_circle_outline" colorType="success"></app-stat-card>
-    </div>
+    @if (stats().total) {
+      <div class="progress-section">
+        <div class="progress-header">
+          <span class="progress-title">{{ 'tasks.progress' | transloco }}</span>
+          <span class="progress-percent">{{ progressPercentage() }}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="progressPercentage()"></div>
+        </div>
+        <div class="progress-footer">
+          {{ 'tasks.progressFooter' | transloco: { done: stats().completed, total: stats().total } }}
+        </div>
+      </div>
 
-    <div class="progress-section">
-      <div class="progress-header">
-        <span class="progress-title">{{ 'tasks.progress' | transloco }}</span>
-        <span class="progress-percent">{{ progressPercentage() }}%</span>
+      <div class="filters-row" role="tablist">
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            class="filter-btn"
+            role="tab"
+            [class.active]="activeFilter() === filter"
+            [attr.aria-selected]="activeFilter() === filter"
+            (click)="activeFilter.set(filter)"
+          >
+            {{ (filter === 'ALL' ? 'tasks.filterAll' : 'status.' + filter) | transloco }}
+            <span class="filter-count num">{{ countFor(filter) }}</span>
+          </button>
+        }
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" [style.width.%]="progressPercentage()"></div>
-      </div>
-      <div class="progress-footer">
-        {{ 'tasks.progressFooter' | transloco: { done: stats().completed, total: stats().total } }}
-      </div>
-    </div>
-
-    <div class="filters-row" role="tablist">
-      @for (filter of filters; track filter) {
-        <button
-          type="button"
-          class="filter-btn"
-          role="tab"
-          [class.active]="activeFilter() === filter"
-          [attr.aria-selected]="activeFilter() === filter"
-          (click)="activeFilter.set(filter)"
-        >
-          {{ (filter === 'ALL' ? 'tasks.filterAll' : 'status.' + filter) | transloco }}
-        </button>
-      }
-    </div>
+    }
 
     @if (loadError()) {
       <p class="load-error" role="alert">{{ 'common.loadError' | transloco }}</p>
@@ -45,7 +41,7 @@
 
     <div class="task-list">
       @for (task of visibleTasks(); track task.id) {
-        <div class="task-card" [class.overdue]="isOverdue(task)">
+        <div class="task-card">
           <div class="task-main">
             <button
               type="button"
@@ -84,7 +80,10 @@
       } @empty {
         @if (!loading()) {
           <div class="empty-state">
-            <p>{{ 'tasks.empty' | transloco }}</p>
+            <p>{{ (stats().total ? 'tasks.empty' : 'tasks.emptyAll') | transloco }}</p>
+            @if (!stats().total) {
+              <p class="empty-hint">{{ 'tasks.emptyAllHint' | transloco }}</p>
+            }
           </div>
         }
       }
