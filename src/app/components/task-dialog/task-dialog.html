@@ -19,7 +19,7 @@
     <label class="field">
       <span>{{ 'taskDialog.name' | transloco }}</span>
       <input #nameInput formControlName="name" maxlength="255" [placeholder]="'calendar.addTitle' | transloco" />
-      @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+      @if (submitted() && form.controls.name.hasError('required')) {
         <small class="field-error">{{ 'form.required' | transloco: { field: ('taskDialog.name' | transloco) } }}</small>
       }
     </label>
@@ -43,7 +43,7 @@
       <label class="field">
         <span>{{ 'taskDialog.newProjectName' | transloco }}</span>
         <input formControlName="newProjectName" maxlength="255" />
-        @if (form.controls.newProjectName.touched && form.controls.newProjectName.invalid) {
+        @if (submitted() && form.controls.newProjectName.invalid) {
           <small class="field-error">{{ 'form.required' | transloco: { field: ('taskDialog.newProjectName' | transloco) } }}</small>
         }
       </label>
@@ -53,7 +53,7 @@
       <label class="field">
         <span>{{ 'taskDialog.dueDate' | transloco }}</span>
         <input type="date" formControlName="dueDate" />
-        @if (form.controls.dueDate.touched && form.controls.dueDate.invalid) {
+        @if (submitted() && form.controls.dueDate.invalid) {
           <small class="field-error">{{ 'form.required' | transloco: { field: ('taskDialog.dueDate' | transloco) } }}</small>
         }
       </label>

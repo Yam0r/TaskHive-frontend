@@ -47,4 +47,15 @@ export class TokenService {
       return null; // malformed token
     }
   }
+
+  watchOtherTabs(onChange: () => void): () => void {
+    const listener = (event: StorageEvent) => {
+      // key === null means localStorage.clear()
+      if (event.key === TOKEN_KEY || event.key === null) {
+        onChange();
+      }
+    };
+    window.addEventListener('storage', listener);
+    return () => window.removeEventListener('storage', listener);
+  }
 }

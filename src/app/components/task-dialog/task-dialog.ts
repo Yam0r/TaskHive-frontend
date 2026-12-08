@@ -51,6 +51,8 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
   readonly statuses = TASK_STATUSES;
   readonly NEW_PROJECT = NEW_PROJECT;
   readonly saving = signal(false);
+  /** Field errors appear after the first Save, not as soon as focus leaves an empty field. */
+  readonly submitted = signal(false);
   readonly confirmDelete = signal(false);
   readonly errors = signal<string[]>([]);
 
@@ -89,6 +91,8 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
       this.form.patchValue({
         dueDate: this.date() ?? todayIso(),
         projectId: first ?? NEW_PROJECT,
+        // First task ever: a task needs a project, so suggest one instead of an empty field
+        newProjectName: first === undefined ? this.languageService.translate('taskDialog.defaultProjectName') : '',
       });
     }
   }
@@ -114,6 +118,7 @@ export class TaskDialogComponent implements OnInit, AfterViewInit {
   }
 
   async save(): Promise<void> {
+    this.submitted.set(true);
     if (this.creatingProject && !this.form.controls.newProjectName.value.trim()) {
       this.form.controls.newProjectName.setErrors({ required: true });
     }

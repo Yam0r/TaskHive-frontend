@@ -30,7 +30,8 @@
       "serverUnavailable": "Server is unavailable. Please try again later.",
       "unexpected": "Unexpected server response. Please try again.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "tagline": "Projects, tasks and deadlines in one place."
   },
   "form": {
     "requiredHint": "Required field",
@@ -48,18 +49,24 @@
     "subtitle": "Tasks created and completed in the last 7 days",
     "created": "Created",
     "completed": "Completed",
-    "tab": "Activity"
+    "tab": "Activity",
+    "empty": "No activity in the last 7 days",
+    "emptyHint": "Create or complete a task and it will show up here."
   },
   "weekAhead": {
     "title": "Week ahead",
     "subtitle": "Tasks due in the next 7 days, by status",
     "overdue": "Overdue",
-    "tab": "Week ahead"
+    "tab": "Week ahead",
+    "empty": "Nothing due in the next 7 days",
+    "emptyHint": "Tasks with a due date this week will show up here."
   },
   "statusChart": {
     "title": "Statuses",
     "subtitle": "Task distribution",
-    "done": "done"
+    "done": "done",
+    "empty": "No tasks yet",
+    "emptyHint": "The split by status appears once you have tasks."
   },
   "deadlines": {
     "title": "Upcoming deadlines",
@@ -77,7 +84,9 @@
     "noDueDate": "No due date",
     "empty": "No tasks in this category yet",
     "changeStatus": "Change status",
-    "overdue": "overdue · {{date}}"
+    "overdue": "overdue · {{date}}",
+    "emptyAll": "No tasks yet",
+    "emptyAllHint": "Create your first one with “+ New task”."
   },
   "calendar": {
     "title": "Calendar",
@@ -114,7 +123,8 @@
     "status": "Status",
     "description": "Description",
     "confirmDelete": "Click again to delete",
-    "labels": "Labels"
+    "labels": "Labels",
+    "defaultProjectName": "Personal"
   },
   "projects": {
     "title": "My projects",

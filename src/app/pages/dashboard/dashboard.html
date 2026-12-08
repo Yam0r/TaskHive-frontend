@@ -1,5 +1,5 @@
 <main class="main-content">
-  <app-header [title]="'dashboard.title' | transloco"></app-header>
+  <app-header [title]="'dashboard.title' | transloco" [showDate]="true"></app-header>
 
   <div class="dashboard-area">
     @if (loadError()) {
@@ -18,7 +18,7 @@
         <app-activity-chart></app-activity-chart>
       </div>
       <div class="card status-chart">
-        <app-status-chart [stats]="stats()"></app-status-chart>
+        <app-status-chart [stats]="stats()" [empty]="!loading() && stats().totalTasks === 0"></app-status-chart>
       </div>
     </div>
 

@@ -35,6 +35,14 @@ html, body {
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+// Routed pages stop growing on wide monitors instead of stretching cards to 1920px
+.app-layout > .main-content > :not(router-outlet) {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
 }
 
 .dashboard-area {

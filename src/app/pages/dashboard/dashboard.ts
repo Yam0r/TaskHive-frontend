@@ -31,6 +31,7 @@ export class DashboardComponent implements OnInit {
   private readonly store = inject(TaskStore);
 
   readonly loadError = this.store.error;
+  readonly loading = this.store.loading;
 
   /**
    * Counted from the same task list as the other pages, so a status change
