@@ -44,3 +44,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media (max-width: 700px) {
+  .stats-grid,
+  .charts-section,
+  .lists-section {
+    gap: 12px;
+  }
+
+  .charts-section,
+  .lists-section {
+    margin-top: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}

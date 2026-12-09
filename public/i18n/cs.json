@@ -5,7 +5,8 @@
     "calendar": "Kalendář",
     "settings": "Nastavení",
     "logout": "Odhlásit se",
-    "labels": "Štítky"
+    "labels": "Štítky",
+    "openMenu": "Otevřít menu"
   },
   "status": {
     "NOT_STARTED": "K řešení",

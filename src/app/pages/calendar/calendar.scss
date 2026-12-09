@@ -90,13 +90,58 @@
   text-decoration: line-through;
 }
 
+@media (max-width: 900px) {
+  .main-content {
+    height: auto;
+    overflow-y: visible;
+  }
+}
+
 @media (max-width: 700px) {
+  .calendar-page {
+    padding: 0 16px 16px;
+  }
+
+  .header {
+    margin-bottom: 12px;
+
+    .btn-primary {
+      margin: 0 16px 0 0;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+  }
+
+  // Two small counters side by side instead of two full-width cards
   .stats-row {
-    flex-direction: column;
     gap: 12px;
+    margin-bottom: 16px;
+
+    .stat-card {
+      padding: 14px 16px;
+    }
   }
 
   .full-calendar-container {
     padding: 12px;
+  }
+
+  // Toolbar: arrows + Today on the first line, month title below, view switch last
+  :host ::ng-deep .fc .fc-header-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar-title {
+    font-size: 17px;
+  }
+
+  :host ::ng-deep .fc .fc-button {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  :host ::ng-deep .fc .fc-daygrid-event {
+    font-size: 11px;
   }
 }

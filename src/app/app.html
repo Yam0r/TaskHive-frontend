@@ -1,14 +1,29 @@
-<div class="app-layout">
-  
+<div class="app-layout" [class.nav-open]="navOpen()">
   @if (!isAuthPage()) {
-    <aside class="sidebar-container">
+    <header class="mobile-bar">
+      <button
+        type="button"
+        class="menu-btn"
+        aria-controls="app-nav"
+        [attr.aria-expanded]="navOpen()"
+        [attr.aria-label]="'nav.openMenu' | transloco"
+        (click)="navOpen.set(true)"
+      >
+        <mat-icon aria-hidden="true">menu</mat-icon>
+      </button>
+      <span class="mobile-logo"><span class="mobile-logo-icon" aria-hidden="true">TH</span>TaskHive</span>
+    </header>
+
+    <aside id="app-nav" class="sidebar-container">
       <app-sidebar></app-sidebar>
     </aside>
-  }
-  
 
-  <main class="main-content">    
+    @if (navOpen()) {
+      <div class="nav-backdrop" aria-hidden="true" (click)="navOpen.set(false)"></div>
+    }
+  }
+
+  <main class="main-content">
     <router-outlet></router-outlet>
-    
   </main>
 </div>

@@ -5,7 +5,8 @@
     "calendar": "Календарь",
     "settings": "Настройки",
     "logout": "Выйти",
-    "labels": "Метки"
+    "labels": "Метки",
+    "openMenu": "Открыть меню"
   },
   "status": {
     "NOT_STARTED": "К выполнению",
