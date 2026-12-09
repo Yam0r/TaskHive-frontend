@@ -1,9 +1,56 @@
-// All three rows live inside .dashboard-area, so they share the same padding
-// and right edge (the lists used to sit outside it and stuck out to the right).
-.stats-grid {
+// All rows live inside .dashboard-area, so they share the same padding and right edge.
+
+.btn-new {
+  min-height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+
+  & + & {
+    border-left: 1px solid var(--color-border);
+  }
+}
+
+.summary-label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.summary-value {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-text);
+
+  &.danger {
+    color: var(--color-danger);
+  }
 }
 
 .charts-section,
@@ -25,7 +72,7 @@
   min-width: 0;
   background-color: var(--color-surface);
   border-radius: 12px;
-  padding: 24px;
+  padding: 20px;
   border: 1px solid var(--color-border);
 }
 
@@ -35,10 +82,6 @@
 }
 
 @media (max-width: 1100px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .charts-section,
   .lists-section {
     grid-template-columns: minmax(0, 1fr);
@@ -46,14 +89,34 @@
 }
 
 @media (max-width: 700px) {
-  .stats-grid,
-  .charts-section,
-  .lists-section {
-    gap: 12px;
+  // 2 x 2 on phones: four columns of 80px would squeeze the numbers
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summary-item {
+    padding: 14px 16px;
+
+    & + & {
+      border-left: none;
+    }
+
+    &:nth-child(even) {
+      border-left: 1px solid var(--color-border);
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  .summary-value {
+    font-size: 24px;
   }
 
   .charts-section,
   .lists-section {
+    gap: 12px;
     margin-top: 12px;
   }
 

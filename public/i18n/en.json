@@ -43,7 +43,8 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "totalTasks": "Total tasks"
+    "open": "Open",
+    "summary": "Summary"
   },
   "activity": {
     "title": "Weekly activity",
@@ -51,23 +52,22 @@
     "created": "Created",
     "completed": "Completed",
     "tab": "Activity",
-    "empty": "No activity in the last 7 days",
-    "emptyHint": "Create or complete a task and it will show up here."
+    "empty": "Not enough activity for a chart yet",
+    "emptyHint": "It appears once a few tasks are created or completed this week."
   },
   "weekAhead": {
     "title": "Week ahead",
     "subtitle": "Tasks due in the next 7 days, by status",
     "overdue": "Overdue",
     "tab": "Week ahead",
-    "empty": "Nothing due in the next 7 days",
-    "emptyHint": "Tasks with a due date this week will show up here."
+    "empty": "Too few deadlines this week for a chart",
+    "emptyHint": "It appears when a few tasks are due in the next 7 days."
   },
   "statusChart": {
     "title": "Statuses",
-    "subtitle": "Task distribution",
-    "done": "done",
     "empty": "No tasks yet",
-    "emptyHint": "The split by status appears once you have tasks."
+    "emptyHint": "The split by status appears once you have tasks.",
+    "total": "{{count}} tasks"
   },
   "deadlines": {
     "title": "Upcoming deadlines",
@@ -129,9 +129,7 @@
   },
   "projects": {
     "title": "My projects",
-    "addTask": "Add task",
-    "progress": "{{done}} of {{total}} tasks done",
-    "empty": "No projects yet. Create one together with your first task in the calendar."
+    "empty": "No projects yet. One is created together with your first task."
   },
   "labels": {
     "title": "Labels",

@@ -1,12 +1,12 @@
 <div class="list-header">
   <h3 class="list-title">{{ 'deadlines.title' | transloco }}</h3>
-  <a routerLink="/tasks" class="list-link">{{ 'deadlines.allTasks' | transloco }} &rarr;</a>
+  <a routerLink="/tasks" class="list-link">{{ 'deadlines.allTasks' | transloco }}</a>
 </div>
 
 <div class="list-content">
   @for (task of tasks(); track task.id) {
     <div class="task-item">
-      <div class="dot" [class.active]="task.status === 'IN_PROGRESS'"></div>
+      <i class="glyph" [class.progress]="task.status === 'IN_PROGRESS'" aria-hidden="true"></i>
       <div class="task-info">
         <span class="task-name">{{ task.name }}</span>
         @if (projectName(task); as project) {

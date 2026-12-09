@@ -1,17 +1,34 @@
 <main class="main-content">
-  <app-header [title]="'dashboard.title' | transloco" [showDate]="true"></app-header>
+  <app-header [title]="'dashboard.title' | transloco" [showDate]="true">
+    <button headerAction type="button" class="btn-new" (click)="dialogOpen.set(true)">
+      {{ 'tasks.newTask' | transloco }}
+    </button>
+  </app-header>
 
   <div class="dashboard-area">
     @if (loadError()) {
       <p class="load-error" role="alert">{{ 'common.loadError' | transloco }}</p>
     }
 
-    <div class="stats-grid">
-      <app-stat-card [title]="'dashboard.totalTasks' | transloco" [count]="stats().totalTasks ?? 0" iconName="adjust" colorType="primary"></app-stat-card>
-      <app-stat-card [title]="'status.NOT_STARTED' | transloco" [count]="stats().notStartedTasks ?? 0" iconName="radio_button_unchecked" colorType="warning"></app-stat-card>
-      <app-stat-card [title]="'status.IN_PROGRESS' | transloco" [count]="stats().inProgressTasks ?? 0" iconName="tonality" colorType="info"></app-stat-card>
-      <app-stat-card [title]="'status.COMPLETED' | transloco" [count]="stats().completedTasks ?? 0" iconName="check_circle_outline" colorType="success"></app-stat-card>
-    </div>
+    <!-- One strip instead of four cards: the numbers that need attention, nothing else -->
+    <section class="summary" [attr.aria-label]="'dashboard.summary' | transloco">
+      <div class="summary-item">
+        <span class="summary-label">{{ 'dashboard.open' | transloco }}</span>
+        <span class="summary-value num">{{ summary().open }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">{{ 'status.IN_PROGRESS' | transloco }}</span>
+        <span class="summary-value num">{{ summary().inProgress }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">{{ 'status.COMPLETED' | transloco }}</span>
+        <span class="summary-value num">{{ summary().done }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">{{ 'calendar.overdue' | transloco }}</span>
+        <span class="summary-value num" [class.danger]="summary().overdue > 0">{{ summary().overdue }}</span>
+      </div>
+    </section>
 
     <div class="charts-section">
       <div class="card activity-chart">
@@ -31,4 +48,8 @@
       </div>
     </div>
   </div>
+
+  @if (dialogOpen()) {
+    <app-task-dialog (closed)="dialogOpen.set(false)"></app-task-dialog>
+  }
 </main>

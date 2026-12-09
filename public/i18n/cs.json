@@ -43,7 +43,8 @@
   },
   "dashboard": {
     "title": "Přehled",
-    "totalTasks": "Úkolů celkem"
+    "open": "Otevřené",
+    "summary": "Souhrn"
   },
   "activity": {
     "title": "Týdenní aktivita",
@@ -51,23 +52,22 @@
     "created": "Vytvořeno",
     "completed": "Dokončeno",
     "tab": "Aktivita",
-    "empty": "Za posledních 7 dní žádná aktivita",
-    "emptyHint": "Vytvořte nebo dokončete úkol a objeví se zde."
+    "empty": "Pro graf je zatím málo aktivity",
+    "emptyHint": "Zobrazí se, až tento týden vytvoříte nebo dokončíte několik úkolů."
   },
   "weekAhead": {
     "title": "Týden dopředu",
     "subtitle": "Úkoly s termínem v příštích 7 dnech podle stavu",
     "overdue": "Po termínu",
     "tab": "Týden dopředu",
-    "empty": "V příštích 7 dnech nemáte žádné termíny",
-    "emptyHint": "Úkoly s termínem v tomto týdnu se zobrazí zde."
+    "empty": "Tento týden je na graf málo termínů",
+    "emptyHint": "Zobrazí se, až bude mít několik úkolů termín v příštích 7 dnech."
   },
   "statusChart": {
     "title": "Stavy",
-    "subtitle": "Rozložení úkolů",
-    "done": "hotovo",
     "empty": "Zatím žádné úkoly",
-    "emptyHint": "Rozdělení podle stavů se zobrazí, jakmile budete mít úkoly."
+    "emptyHint": "Rozdělení podle stavů se zobrazí, jakmile budete mít úkoly.",
+    "total": "Úkolů: {{count}}"
   },
   "deadlines": {
     "title": "Nejbližší termíny",
@@ -129,9 +129,7 @@
   },
   "projects": {
     "title": "Moje projekty",
-    "addTask": "Přidat úkol",
-    "progress": "Hotovo {{done}} z {{total}}",
-    "empty": "Zatím žádné projekty. Vytvořte projekt spolu s prvním úkolem v kalendáři."
+    "empty": "Zatím žádné projekty. První vznikne spolu s prvním úkolem."
   },
   "labels": {
     "title": "Štítky",
