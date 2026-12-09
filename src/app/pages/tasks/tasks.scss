@@ -279,9 +279,51 @@
   color: var(--color-danger);
 }
 
+// On narrow screens the whole page scrolls under the mobile top bar
+@media (max-width: 900px) {
+  .main-content {
+    height: auto;
+    overflow-y: visible;
+  }
+}
+
 @media (max-width: 700px) {
+  .action-btn {
+    top: 12px;
+    right: 16px;
+  }
+
+  .tasks-page {
+    padding: 0 16px 16px;
+  }
+
+  .progress-section {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  // Chips scroll sideways instead of wrapping into a second row
+  .filters-row {
+    gap: 8px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+
+    .filter-btn {
+      flex: none;
+      padding: 6px 12px;
+    }
+  }
+
   .task-list .task-card {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .task-list .task-actions {
+    justify-content: flex-start;
+    padding-left: 44px; // line up with the title, past the status circle
   }
 }

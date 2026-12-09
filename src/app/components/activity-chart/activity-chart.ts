@@ -30,6 +30,9 @@ const DAYS = 7;
  * - activity: tasks created and completed per day over the last 7 days (GET /tasks/my/activity)
  * - week ahead: tasks due in the next 7 days by status, plus an "overdue" column (from the task list)
  */
+/** Below this many created/completed (or due) tasks in 7 days the chart is replaced by a note. */
+const MIN_EVENTS = 3;
+
 @Component({
   selector: 'app-activity-chart',
   imports: [BaseChartDirective, TranslocoPipe, EmptyStateComponent],
@@ -59,14 +62,18 @@ export class ActivityChartComponent {
       : this.buildWeekAhead(this.store.tasks());
   });
 
-  /** Every bar is zero: show a short note instead of an empty grid. */
+  /**
+   * Fewer than MIN_EVENTS bars in the whole week: a chart with one or two bars is decoration,
+   * so show a short note instead.
+   */
   readonly isEmpty = computed(() => {
     if (this.view() === 'activity' && this.activity() === null) {
       return false;
     }
-    return this.chart().data.datasets.every((dataset) =>
-      (dataset.data as number[]).every((value) => !value),
-    );
+    const events = this.chart().data.datasets
+      .flatMap((dataset) => dataset.data as number[])
+      .reduce((sum, value) => sum + (value || 0), 0);
+    return events < MIN_EVENTS;
   });
 
   constructor() {

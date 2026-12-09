@@ -1,46 +1,32 @@
-<div class="chart-header">
-  <h3 class="chart-title">{{ 'statusChart.title' | transloco }}</h3>
-  <span class="chart-subtitle">{{ 'statusChart.subtitle' | transloco }}</span>
+<div class="card-head">
+  <h3 class="card-title">{{ 'statusChart.title' | transloco }}</h3>
+  @if (!empty()) {
+    <span class="card-meta num">{{ 'statusChart.total' | transloco: { count: total() } }}</span>
+  }
 </div>
 
-@if (empty) {
+@if (empty()) {
   <app-empty-state
     [title]="'statusChart.empty' | transloco"
     [hint]="'statusChart.emptyHint' | transloco"
   ></app-empty-state>
 } @else {
-  <div class="chart-content">
-    <div class="canvas-wrapper">
-      <canvas baseChart
-        [data]="doughnutChartData"
-        [options]="doughnutChartOptions"
-        [type]="'doughnut'">
-      </canvas>
-
-      <div class="center-text">
-        <span class="percent">{{ completionPercentage || 0}}%</span>
-        <span class="label">{{ 'statusChart.done' | transloco }}</span>
-      </div>
-    </div>
-
-    <div class="custom-legend">
-      <div class="legend-item">
-        <div class="dot success"></div>
-        <span class="name">{{ 'status.COMPLETED' | transloco }}</span>
-        <span class="count">{{ stats.completedTasks }}</span>
-      </div>
-
-      <div class="legend-item">
-        <div class="dot info"></div>
-        <span class="name">{{ 'status.IN_PROGRESS' | transloco }}</span>
-        <span class="count">{{ stats.inProgressTasks }}</span>
-      </div>
-
-      <div class="legend-item">
-        <div class="dot primary"></div>
-        <span class="name">{{ 'status.NOT_STARTED' | transloco }}</span>
-        <span class="count">{{ stats.notStartedTasks }}</span>
-      </div>
-    </div>
+  <!-- The list below says the same in words, so the bar is decorative for screen readers -->
+  <div class="bar" aria-hidden="true">
+    @for (row of rows(); track row.key) {
+      @if (row.count) {
+        <i [class]="'segment ' + row.tone" [style.flex-grow]="row.count"></i>
+      }
+    }
   </div>
+
+  <ul class="rows">
+    @for (row of rows(); track row.key) {
+      <li class="row">
+        <i [class]="'glyph ' + row.tone" aria-hidden="true"></i>
+        <span class="row-label">{{ 'status.' + row.key | transloco }}</span>
+        <span class="row-count num">{{ row.count }}</span>
+      </li>
+    }
+  </ul>
 }
