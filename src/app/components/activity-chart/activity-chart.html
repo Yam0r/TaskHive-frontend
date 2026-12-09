@@ -31,5 +31,12 @@
 }
 
 <div class="chart-container">
-  <canvas baseChart [data]="chart().data" [options]="chart().options" [type]="'bar'"></canvas>
+  @if (isEmpty()) {
+    <app-empty-state
+      [title]="(view() === 'activity' ? 'activity.empty' : 'weekAhead.empty') | transloco"
+      [hint]="(view() === 'activity' ? 'activity.emptyHint' : 'weekAhead.emptyHint') | transloco"
+    ></app-empty-state>
+  } @else {
+    <canvas baseChart [data]="chart().data" [options]="chart().options" [type]="'bar'"></canvas>
+  }
 </div>

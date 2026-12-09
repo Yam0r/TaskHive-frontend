@@ -13,6 +13,8 @@ export class HeaderComponent {
   private readonly languageService = inject(LanguageService);
 
   @Input() title = '';
+  /** Only the dashboard shows today's date; on other pages it just takes space. */
+  @Input() showDate = false;
 
   /** Today's date in the current UI language, e.g. "Saturday, November 21, 2026". */
   readonly formattedDate = computed(() => {

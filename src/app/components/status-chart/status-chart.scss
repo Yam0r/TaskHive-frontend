@@ -93,3 +93,8 @@
     font-weight: 600;
   }
 }
+
+app-empty-state {
+  flex-grow: 1;
+  --empty-state-height: 220px;
+}

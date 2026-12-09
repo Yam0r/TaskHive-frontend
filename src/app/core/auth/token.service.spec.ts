@@ -41,4 +41,25 @@ describe('TokenService', () => {
     expect(service.isLoggedIn()).toBe(false);
     expect(service.get()).toBeNull();
   });
+    it('notifies when another tab changes the token', () => {
+    const onChange = vi.fn();
+    const stop = service.watchOtherTabs(onChange);
+
+    window.dispatchEvent(new StorageEvent('storage', { key: 'token' }));
+    window.dispatchEvent(new StorageEvent('storage', { key: null }));
+
+    expect(onChange).toHaveBeenCalledTimes(2);
+    stop();
+  });
+
+  it('ignores changes of other keys and stops after unsubscribe', () => {
+    const onChange = vi.fn();
+    const stop = service.watchOtherTabs(onChange);
+
+    window.dispatchEvent(new StorageEvent('storage', { key: 'lang' }));
+    stop();
+    window.dispatchEvent(new StorageEvent('storage', { key: 'token' }));
+
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });

@@ -3,7 +3,6 @@ import { DatePipe } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { HeaderComponent } from '../../components/header/header';
-import { StatCardComponent } from '../../components/stat-card/stat-card';
 import { TaskDialogComponent } from '../../components/task-dialog/task-dialog';
 import { TaskDto } from '../../api/model/taskDto';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -13,7 +12,7 @@ type Filter = 'ALL' | TaskStatus;
 
 @Component({
   selector: 'app-tasks',
-  imports: [TranslocoPipe, HeaderComponent, StatCardComponent, DatePipe, TaskDialogComponent],
+  imports: [TranslocoPipe, HeaderComponent, DatePipe, TaskDialogComponent],
   templateUrl: './tasks.html',
   styleUrl: './tasks.scss',
 })
@@ -51,6 +50,21 @@ export class TasksComponent implements OnInit {
 
   ngOnInit(): void {
     this.store.load();
+  }
+
+  /** Number shown in each filter chip (the dashboard has the big counters). */
+  countFor(filter: Filter): number {
+    const stats = this.stats();
+    switch (filter) {
+      case 'NOT_STARTED':
+        return stats.notStarted;
+      case 'IN_PROGRESS':
+        return stats.inProgress;
+      case 'COMPLETED':
+        return stats.completed;
+      default:
+        return stats.total;
+    }
   }
 
   projectName(task: TaskDto): string | undefined {
